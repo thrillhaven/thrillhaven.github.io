@@ -92,7 +92,7 @@
                 <summary>If the tick box isn't there</summary>
                 <div>
                   <p>Open Konsole, the terminal app, and paste this line:</p>
-                  <div class="code"><pre><code>chmod +x ~/Downloads/[APPIMAGE-FILENAME]</code></pre></div>
+                  <div class="code"><pre><code>chmod +x ~/Downloads/Thrillhaven-0.1.0-x86_64.AppImage</code></pre></div>
                 </div>
               </details>
             </li>
@@ -153,7 +153,7 @@
             <summary>Check the file</summary>
             <div>
               <p>This proves the file arrived intact. Open Konsole, run this line and compare the result with the line for this file in <code>SHA256SUMS.txt</code>, which sits beside the AppImage.</p>
-              <div class="code"><pre><code>cd ~/Downloads && sha256sum [APPIMAGE-FILENAME]</code></pre></div>
+              <div class="code"><pre><code>cd ~/Downloads && sha256sum Thrillhaven-0.1.0-x86_64.AppImage</code></pre></div>
             </div>
           </details>
 
@@ -197,8 +197,8 @@ cp ~/Downloads/thrillhaven-deck-layout-UNTESTED.vdf ~/.steam/steam/controller_ba
             <summary>Linux PC</summary>
             <div>
               <p>The same AppImage runs on a Linux PC with an x86-64 processor, OpenGL or Vulkan, and FUSE (which lets the AppImage open itself). Make it executable and run it:</p>
-              <div class="code"><pre><code>chmod +x [APPIMAGE-FILENAME]
-./[APPIMAGE-FILENAME]</code></pre></div>
+              <div class="code"><pre><code>chmod +x Thrillhaven-0.1.0-x86_64.AppImage
+./Thrillhaven-0.1.0-x86_64.AppImage</code></pre></div>
               <p>Then drop your discs on the launcher. The data folder is <code>~/.local/share/STP-TPW Launcher</code>.</p>
             </div>
           </details>
@@ -215,7 +215,7 @@ cp ~/Downloads/thrillhaven-deck-layout-UNTESTED.vdf ~/.steam/steam/controller_ba
             <div>
               <h3>Double-clicking does nothing</h3>
               <p>Run it from Konsole like this, and <a href="#log">send us</a> what it prints:</p>
-              <div class="code"><pre><code>cd ~/Downloads && ./[APPIMAGE-FILENAME] --appimage-extract-and-run</code></pre></div>
+              <div class="code"><pre><code>cd ~/Downloads && ./Thrillhaven-0.1.0-x86_64.AppImage --appimage-extract-and-run</code></pre></div>
               <h3>Touch does nothing</h3>
               <p>Check that Touchscreen Native Support is on in the game's Steam controller settings, then set Touch controls to On in the launcher's Settings.</p>
               <h3>Some touch buttons don't respond</h3>
