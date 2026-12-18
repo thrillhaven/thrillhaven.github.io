@@ -31,7 +31,7 @@ Open http://localhost:8000 and press Ctrl+C to stop the server when you're done.
 ## Publish gates (owner decides each one)
 
 1. **The owner approves publishing.** The `thrillhaven` organisation and the private repository `thrillhaven/thrillhaven.github.io` exist. Making it public and turning on Pages wait for that approval.
-2. **Every placeholder is filled.** `sh scripts/prepublish-check.sh` ends with `PREPUBLISH: PASS` on `golive/prep`. Values in use: site `https://thrillhaven.github.io`, source `https://github.com/thrillhaven/thrillhaven`, version 0.1.0 shown as "Beta 1", file name `Thrillhaven-0.1.0-x86_64.AppImage` (proposed, the owner confirms).
+2. **Every placeholder is filled.** `sh scripts/prepublish-check.sh` ends with `PREPUBLISH: PASS` on `golive/prep`. Values in use: site `https://thrillhaven.github.io`, source `https://github.com/thrillhaven/thrillhaven`, version 0.1.0 shown as "Beta 1", file name `STP-TPW-Launcher-0.1.0-x86_64.AppImage` (Jason confirmed 12-18, existing name pattern).
 3. **The download links point at the releases page.** They work once the Beta 1 pre-release exists, with the AppImage, `SHA256SUMS.txt` and the controller layout file attached.
 4. **The legal text is still true of the released build.** Check it again against the legal review, section 7. The disc sentence uses that section's fallback wording until SimCoaster runs on its own.
 
