@@ -52,9 +52,9 @@ plate "$P/dusk.png"  "$IMG/band-dusk"  1600 "gblur=sigma=4"
 for p in lift plaza wheel; do for w in 960 1600; do plate "$P/$p.png" "$IMG/$p-$w" $w; done; done
 
 # Cards keep their transparent rounded corners: WebP (alpha) at 800 and 1600 wide, plus an 800 PNG fallback.
-# Touch, frame rate and controller use the handheld redrawn in kit/source/card-deck.html (rendered at 2x into
+# Touch, frame rate and controller use the Steam Deck drawing from kit/source/devices.py via kit/source/card-deck.html (rendered at 2x into
 # DECK_CARDS); the renderer card comes from the kit's own @2x render.
-DECK_CARDS="${DECK_CARDS:-$HOME/dev/.evidence/tpw-port/site-polish-2026-12-18/deck-cards}"
+DECK_CARDS="${DECK_CARDS:-$HOME/dev/.evidence/tpw-port/site-devices-2026-12-18/device-cards}"
 for c in touch framerate controller renderer; do
   src="$DECK_CARDS/card-$c-1600x800.png"
   [ -f "$src" ] || src="$KIT/cards/card-$c-1600x800@2x.png"
