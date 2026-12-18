@@ -63,7 +63,7 @@
         <p>On this page</p>
         <ol>
           <li><a href="#deck">Six steps</a></li>
-          <li><a href="#check">Check the download</a></li>
+          <li><a href="#check">Check the file</a></li>
           <li><a href="#controller">Controller layout</a></li>
           <li><a href="#linux">Linux PC</a></li>
           <li><a href="#mac-windows">Mac and Windows</a></li>
@@ -82,8 +82,8 @@
               <p>Press the Steam button, then Power, then Switch to Desktop.</p>
             </li>
             <li>
-              <strong>Download Thrillhaven</strong>
-              <p>Open a browser and use the <a href="index.html#main">download button</a>. Leaving the file in Downloads is fine.</p>
+              <strong>Get Thrillhaven</strong>
+              <p>Open a browser and use the <a href="index.html#main">button on the home page</a>. Leaving the file in Downloads is fine.</p>
             </li>
             <li>
               <strong>Let it run</strong>
@@ -142,7 +142,7 @@
             <li>
               <strong>Set the size and touch</strong>
               <p>In the launcher's Settings, set Screen resolution to <em>1280 x 800</em> and Touch controls to <em>On</em>.</p>
-              <p class="muted small">At its default size the game runs far slower on the Deck, and with Touch controls on Auto, touch works only as a plain mouse click.</p>
+              <p class="muted small">At its default size the game runs far slower on the Deck. Auto is off on desktop, so On is the setting that turns touch controls on. For Place and Cancel buttons, set Touch confirm to Both or Buttons. Some placements show a preview first.</p>
             </li>
             <li>
               <strong>Add it to Steam and play</strong>
@@ -171,9 +171,9 @@
           <h2 id="more-title">Optional extras and help</h2>
 
           <details class="fold" id="check">
-            <summary>Check the download</summary>
+            <summary>Check the file</summary>
             <div>
-              <p>This proves the file arrived intact. Open Konsole, run this line and compare the result with the line for this file in <code>SHA256SUMS.txt</code>, which sits beside the download.</p>
+              <p>This proves the file arrived intact. Open Konsole, run this line and compare the result with the line for this file in <code>SHA256SUMS.txt</code>, which sits beside the AppImage.</p>
               <div class="code"><pre><code>cd ~/Downloads && sha256sum [APPIMAGE-FILENAME]</code></pre></div>
             </div>
           </details>
@@ -181,16 +181,16 @@
           <details class="fold" id="controller">
             <summary>Controller layout (untested)</summary>
             <div>
-              <p>The game expects a mouse and keyboard. Until real controller support arrives, a Steam Input layout turns the Deck's controls into those. Touch keeps working at the same time. Nobody has tried this layout on a Deck yet.</p>
+              <p>The game expects a mouse and keyboard. Until real controller support arrives, a Steam Input layout turns the Deck's controls into those. We haven't tested it alongside touch, so try the layout on its own first. We haven't confirmed this layout on a Deck yet.</p>
               <ol>
                 <li>Close Steam, then press <em>Install Steam Deck controller layout</em> in the launcher.</li>
                 <li>In Gaming Mode, open Thrillhaven's controller settings, then Controller Layout, then the Templates tab, and apply <em>Thrillhaven</em>.</li>
-                <li>Keep the launcher's Gamepad option off. It drives the free camera and would double up with the layout.</li>
+                <li>If Free camera is on, switch its Gamepad option off while you use this layout. It drives the free camera and would double up with the layout.</li>
               </ol>
-              <p>No button in your launcher? Download <a href="#download-pending">thrillhaven-deck-layout-UNTESTED.vdf</a> and copy it into Steam's templates folder with this exact name, then restart Steam:</p>
+              <p>No button in your launcher? Get <a href="#download-pending">thrillhaven-deck-layout-UNTESTED.vdf</a> and copy it into Steam's templates folder with this exact name, then restart Steam:</p>
               <div class="code"><pre><code>mkdir -p ~/.steam/steam/controller_base/templates
 cp ~/Downloads/thrillhaven-deck-layout-UNTESTED.vdf ~/.steam/steam/controller_base/templates/controller_neptune_thrillhaven.vdf</code></pre></div>
-              <p>If Steam refuses the file, the table below lets you enter the same layout by hand in about three minutes. If it works, export the layout from Steam and <a href="#log">send it to us</a>, so the next release ships a tested file.</p>
+              <p>If Steam refuses the file, the table below lets you enter the same layout by hand. If it works, export the layout from Steam and <a href="#log">send it to us</a>, so the next release ships a tested file.</p>
               <div class="table-wrap">
                 <table class="layout-table">
                   <caption>The layout at a glance</caption>
@@ -207,7 +207,7 @@ cp ~/Downloads/thrillhaven-deck-layout-UNTESTED.vdf ~/.steam/steam/controller_ba
                     <tr><th scope="row">D-pad</th><td>Speed up, slow down, normal speed, back to the gates</td></tr>
                     <tr><th scope="row">R4, R5</th><td>Hold to build several; advisor</td></tr>
                     <tr><th scope="row">L4, L5 (hold)</th><td>Delete track or path; clear land</td></tr>
-                    <tr><th scope="row">Steam + X</th><td>Steam's on-screen keyboard, for naming your park</td></tr>
+                    <tr><th scope="row">Steam + X</th><td>Asks for Steam's on-screen keyboard. Typing in text boxes needs the keyboard to send text, which is untested</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -246,9 +246,9 @@ cp ~/Downloads/thrillhaven-deck-layout-UNTESTED.vdf ~/.steam/steam/controller_ba
               <h3>A disc card is red, and there's no Play button</h3>
               <p>A file the game needs is missing, and the card's list says which one. Drop the disc again, or another disc that has it. Orange means ready to play, with gaps.</p>
               <h3>The frame rate stays at 60 when I pick 90</h3>
-              <p>The limit can't go past what the screen shows. A 60 Hz screen holds it at 60.</p>
+              <p>Fixed caps are held to what the screen shows, and a 60 Hz screen shows 60. Max asks the game to draw as fast as it can, so results vary by device.</p>
               <h3>Something looks wrong with Smooth motion on</h3>
-              <p>Turn it off in Settings &gt; Graphics. The change applies the next time you press Play. If it still looks wrong with Smooth motion off, the setting isn't the cause, so please tell us.</p>
+              <p>Turn it off in Settings &gt; Graphics and press Play again. The change applies the next time you press Play. Either way, please tell us what you saw.</p>
             </div>
           </details>
 
@@ -257,7 +257,7 @@ cp ~/Downloads/thrillhaven-deck-layout-UNTESTED.vdf ~/.steam/steam/controller_ba
             <div>
               <p>A log tells us far more than "it broke". Right after the problem:</p>
               <ol class="steps">
-                <li><strong>Export the log</strong><p>In the launcher, open About and press <em>Export logs</em>. It saves one file to your Downloads folder.</p></li>
+                <li><strong>Export the log</strong><p>In the launcher, open About / Game Data and press <em>Export logs</em>. It saves one file to your Downloads folder.</p></li>
                 <li><strong>Note what you did</strong><p>Write down what you did just before, what you expected and what happened, plus your Touch controls, Touch confirm, Frame rate limit and Smooth motion settings. A phone photo of the screen helps.</p></li>
                 <li><strong>Open an issue</strong><p>Attach that file and your notes at <a href="[ISSUES-URL]">the issue tracker</a>. Please don't attach or link game files.</p></li>
               </ol>
@@ -287,7 +287,7 @@ cp ~/Downloads/thrillhaven-deck-layout-UNTESTED.vdf ~/.steam/steam/controller_ba
     </div>
     <div class="footer-legal">
       <p>Thrillhaven is a free fan project, not affiliated with or endorsed by Electronic Arts. It includes no game files.</p>
-      <p>Code GPL-3.0-or-later. Site text and art CC BY 4.0, © 2026 Jason Bowdach. Park pictures are illustrations, not in-game footage.</p>
+      <p>Our code and tpw-port's own code are GPL-3.0-or-later. No licence is offered for the tpw-decomp translation (<a href="legal.html#licences">details</a>). Site text and art CC BY 4.0, © 2026 Jason Bowdach. Park pictures are illustrations, not in-game footage.</p>
       <p>Fonts: Bricolage Grotesque and Inter, SIL Open Font License 1.1. Platform icons: Simple Icons, CC0. Steam, Linux and Apple are trademarks of their respective owners.</p>
     </div>
   </div>
