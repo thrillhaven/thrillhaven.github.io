@@ -1,0 +1,139 @@
+<!doctype html>
+<!-- Thrillhaven site cards, Steam Deck-shaped device (2026-12-18, site polish).
+     Fork of release-assets-v2-2026-12-18/source/card.html: same panel, plates, captions and in-game UI;
+     only the handheld changed. The device is our own vector drawing in a 16:10 landscape handheld's
+     general proportions: no logos, no marks, no text, no brand buttons. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../../release-assets-v2-2026-12-18/source/system.css">
+<style>
+  .frame { position: absolute; inset: 0; overflow: hidden; border-radius: 24px; background: var(--ink); }
+  .plate.soft { filter: blur(10px) saturate(1.05) brightness(.7); transform: scale(1.08); }
+  .tint { position: absolute; inset: 0; background: linear-gradient(160deg, rgba(10, 22, 44, .35), rgba(6, 14, 30, .55)); }
+  .scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6, 14, 30, .62) 0%, rgba(6, 14, 30, .3) 42%, rgba(6, 14, 30, .08) 70%); }
+  .panel { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); width: 264px; border-radius: 18px; padding: 24px 22px 22px; display: flex; flex-direction: column; }
+  .panel h2 { margin-top: 18px; font: 600 34px/1.08 "Inter"; letter-spacing: -.025em; }
+  .panel p { margin-top: 12px; font: 400 21px/1.32 "Inter"; color: var(--text-2); letter-spacing: -.005em; }
+  .panel .note { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--hair); font: 500 15px/1.3 "Inter"; color: var(--text-3); letter-spacing: .01em; }
+
+  /* handheld: wide body, 16:10 screen in the middle, d-pad, stick and square trackpad on each side */
+  .device { position: absolute; left: 300px; top: 66px; width: 660px; height: 268px; filter: drop-shadow(0 30px 40px rgba(2, 6, 14, .55)) drop-shadow(0 8px 12px rgba(2, 6, 14, .4)); }
+  .device > svg { position: absolute; inset: 0; overflow: visible; }
+  .screen { position: absolute; left: 170px; top: 18px; width: 320px; height: 200px; border-radius: 4px; overflow: hidden; background: #04070b; }
+  .view { position: relative; width: 400px; height: 250px; transform: scale(.8); transform-origin: 0 0; background-size: cover; background-position: center; }
+  .screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(120deg, rgba(255, 255, 255, .10) 0%, rgba(255, 255, 255, .02) 30%, rgba(255, 255, 255, 0) 31%); }
+
+  .ui { position: absolute; font-family: "Inter"; }
+  .chip { display: inline-flex; align-items: center; gap: 9px; height: 46px; padding: 0 18px 0 6px; border-radius: 23px;
+    background: linear-gradient(180deg, #16507f, #0b2340); box-shadow: 0 0 0 1.5px #2b7fb2, 0 4px 10px rgba(0, 0, 0, .45);
+    font: 700 23px/1 "Inter"; color: #fff3d0; letter-spacing: -.005em; }
+  .chip .ic { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+    background: radial-gradient(circle at 40% 32%, #ffe489, #e7a733 70%, #a85c16); box-shadow: inset 0 -1.5px 0 #6b3e10; }
+  .chip .ic img { width: 22px; height: 22px; }
+  .tap { position: absolute; width: 54px; height: 54px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .95); box-shadow: 0 0 0 6px rgba(255, 255, 255, .2), 0 0 16px rgba(255, 255, 255, .55); }
+  .tap::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgba(255, 255, 255, .16); }
+  .fps { height: 38px; padding: 0 14px; border-radius: 19px; display: inline-flex; align-items: center; background: rgba(7, 26, 48, .88); box-shadow: 0 0 0 1.5px #2b7fb2; font: 700 22px/1 "Inter"; color: #ffe489; font-variant-numeric: tabular-nums; }
+  .pop { width: 266px; padding: 12px 12px 13px; border-radius: 14px; background: rgba(7, 26, 48, .93); box-shadow: 0 0 0 1.5px #2b7fb2, 0 10px 24px rgba(0, 0, 0, .5); }
+  .pop .t { font: 700 21px/1 "Inter"; color: #ffe489; letter-spacing: -.005em; margin: 2px 3px 11px; }
+  .pop .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .pop .o { height: 40px; border-radius: 10px; display: grid; place-items: center; background: #16507f; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12); font: 700 22px/1 "Inter"; color: #fff3d0; }
+  .pop .o.sel { grid-column: span 2; background: linear-gradient(180deg, #ffe489, #e7a733); color: #33230f; box-shadow: inset 0 -1.5px 0 #a85c16; }
+  .art { position: absolute; }
+</style></head>
+<body>
+<div class="frame grain" id="frame">
+  <div class="plate" id="plate"></div>
+  <div class="tint" id="tint"></div>
+  <div class="scrim"></div>
+  <div class="panel glass">
+    <div><span class="tag" id="tag"><i></i><span id="tagText"></span></span></div>
+    <h2 id="title"></h2>
+    <p id="caption"></p>
+  </div>
+</div>
+<script>
+  const K = '../../release-assets-v2-2026-12-18/source/';
+  // Captions unchanged from the kit (owner-approved 2026-12-17).
+  const CARDS = {
+    touch:      { title: 'Touch controls',  caption: 'Tap, drag, pinch. Confirm before you build.',  tag: 'In this build', plate: 'plates/plaza.png', game: 'plates/game-touch.png' },
+    framerate:  { title: 'Frame rate',      caption: '30 to 90 fps. Your Deck is doing its best.',    tag: 'In this build', plate: 'plates/wheel.png', game: 'plates/game-fps.png' },
+    controller: { title: 'Controller',      caption: 'Bumpers rotate. The stick gets a job.',         tag: 'Coming soon',   plate: 'plates/lift.png', art: 'deck-lines' },
+    renderer:   { title: 'Modern renderer', caption: 'Better light. The original stays the default.', tag: 'Coming soon',   plate: 'plates/dusk.png', art: 'light' },
+  };
+  const key = new URLSearchParams(location.search).get('card') || 'touch';
+  const c = CARDS[key];
+  const frame = document.getElementById('frame');
+  document.getElementById('plate').style.backgroundImage = `url(${K}${c.plate})`;
+  document.getElementById('plate').classList.add('soft');
+  document.getElementById('title').textContent = c.title;
+  document.getElementById('caption').textContent = c.caption;
+  document.getElementById('tagText').textContent = c.tag;
+  if (c.tag === 'Coming soon') document.getElementById('tag').classList.add('soon');
+
+  // Body outline in a 660 x 268 box: straight top, grips that drop below the screen at both ends.
+  const BODY = 'M78 0 H582 C626 0 652 24 656 66 L660 176 C662 232 632 268 588 268 C552 268 532 250 516 234 H144 C128 250 108 268 72 268 C28 268 -2 232 0 176 L4 66 C8 24 34 0 78 0 Z';
+  // One side's controls; the right side mirrors it (face buttons in place of the d-pad).
+  const side = (mirror) => {
+    const t = mirror ? 'transform="translate(660 0) scale(-1 1)"' : '';
+    const cross = mirror
+      ? `<g transform="translate(46 84)">${[[0,-17],[0,17],[-17,0],[17,0]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="9" fill="#101318" stroke="rgba(255,255,255,.07)"/>`).join('')}</g>`
+      : `<path d="M39 62 h14 v15 h15 v14 h-15 v15 h-14 v-15 h-15 v-14 h15 z" fill="#0f1216" stroke="rgba(255,255,255,.06)"/>`;
+    return `<g ${t}>
+      ${cross}
+      <circle cx="118" cy="58" r="26" fill="#121519"/><circle cx="118" cy="58" r="20" fill="url(#cap)"/>
+      <rect x="74" y="128" width="66" height="66" rx="12" fill="#191d23" stroke="rgba(255,255,255,.06)"/>
+      <rect x="146" y="22" width="10" height="6" rx="3" fill="#0f1216"/>
+      <path d="M40 -1 C52 -7 104 -7 128 -1" stroke="#2b3039" stroke-width="7" stroke-linecap="round" fill="none"/>
+    </g>`;
+  };
+  const deckSvg = `<svg viewBox="0 0 660 268" width="660" height="268" aria-hidden="true">
+    <defs>
+      <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3039"/><stop offset=".55" stop-color="#1c2027"/><stop offset="1" stop-color="#15181d"/></linearGradient>
+      <radialGradient id="cap" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#3b414c"/><stop offset=".7" stop-color="#171a20"/></radialGradient>
+    </defs>
+    ${side(false)}${side(true)}
+    <path d="${BODY}" fill="url(#body)"/>
+    <path d="${BODY}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1.5" style="clip-path: inset(0 0 60% 0)"/>
+    <rect x="162" y="10" width="336" height="216" rx="12" fill="#05080c" stroke="rgba(255,255,255,.05)"/>
+    ${side(false).replace('<path d="M40 -1', '<path data-x d="M40 -1')}${side(true)}
+  </svg>`;
+
+  const glyph = (name) => `<span class="ic"><img src="${K}kit-glyphs/${name}.svg" alt=""></span>`;
+  if (c.game) {
+    document.querySelector('.panel').insertAdjacentHTML('beforeend', '<div class="note">Illustration, not in-game footage</div>');
+    const overlay = key === 'touch'
+      ? `<div class="ui" id="chips" style="left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:10px"><span class="chip">${glyph('cancel')}Cancel</span><span class="chip" id="place">${glyph('confirm')}Place</span></div>`
+      : `<div class="ui" style="right:12px;top:12px"><span class="fps">60 fps</span></div>
+         <div class="ui pop" style="left:12px;top:12px"><div class="t">Frame rate limit</div><div class="grid">
+           <div class="o sel"><span style="display:inline-flex;align-items:center;gap:4px">Display<svg width="17" height="17" viewBox="0 0 12 12" fill="none" stroke="#33230f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5 5 9.2 10 3"/></svg></span></div><div class="o">Max</div><div class="o">90</div><div class="o">60</div><div class="o">45</div><div class="o">40</div><div class="o">30</div></div></div>`;
+    frame.insertAdjacentHTML('beforeend', `<div class="device">${deckSvg}
+      <div class="screen"><div class="view" style="background-image:url(${K}${c.game})">${overlay}</div></div></div>`);
+  }
+  const place = document.getElementById('place');
+  if (place) { const v = document.querySelector('.view'), vr = v.getBoundingClientRect(), r = place.querySelector('.ic').getBoundingClientRect(), s = .8;
+    v.insertAdjacentHTML('beforeend', `<div class="tap" style="left:${(r.left - vr.left + r.width / 2) / s - 27}px;top:${(r.top - vr.top + r.height / 2) / s - 27}px"></div>`); }
+  if (c.art === 'deck-lines') {
+    // our own line drawing of the same handheld; warm arrows mark the bumpers that will rotate,
+    // a reticle on the screen stands for the stick-driven pointer
+    const L = (mirror) => `<g ${mirror ? 'transform="translate(660 0) scale(-1 1)"' : ''}>
+      <path d="M39 62 h14 v15 h15 v14 h-15 v15 h-14 v-15 h-15 v-14 h15 z" ${mirror ? 'opacity="0"' : ''}/>
+      ${mirror ? [[0,-17],[0,17],[-17,0],[17,0]].map(([x,y]) => `<circle cx="${46+x}" cy="${84+y}" r="8"/>`).join('') : ''}
+      <circle cx="118" cy="58" r="22"/><circle cx="118" cy="58" r="9" opacity=".6"/>
+      <rect x="74" y="128" width="66" height="66" rx="12" opacity=".75"/>
+      <path d="M40 -8 C52 -14 104 -14 128 -8"/>
+      <g stroke="#ffd08a"><path d="M54 -36 a 26 26 0 0 1 44 -4"/><path d="M98 -40 l -2 -11 M98 -40 l -11 2"/></g>
+    </g>`;
+    frame.insertAdjacentHTML('beforeend', `<svg class="art" style="left:322px;top:120px" width="440" height="230" viewBox="-12 -60 684 340" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="${BODY}"/>
+      <rect x="166" y="14" width="328" height="208" rx="10" opacity=".85"/>
+      <g opacity=".9"><circle cx="330" cy="118" r="22"/><path d="M330 82 v18 M330 136 v18 M294 118 h18 M348 118 h18"/></g>
+      ${L(false)}${L(true)}
+    </svg>`);
+  }
+  if (c.art === 'light') {
+    frame.insertAdjacentHTML('beforeend', `<svg class="art" style="left:426px;top:88px" width="280" height="230" viewBox="0 0 280 230" fill="none" stroke="white" stroke-width="3.2" stroke-linecap="round">
+      <path d="M70 150 a 70 70 0 0 1 140 0" stroke="#ffd08a"/>
+      <g stroke="#ffd08a" opacity=".85"><path d="M140 52 v -26"/><path d="M80 76 l -16 -16"/><path d="M200 76 l 16 -16"/><path d="M54 126 h -24"/><path d="M226 126 h 24"/></g>
+      <path d="M14 150 h 252"/><path d="M58 172 h 164" opacity=".7"/><path d="M96 192 h 88" opacity=".5"/><path d="M124 210 h 32" opacity=".35"/>
+    </svg>`);
+  }
+</script>
+</body></html>

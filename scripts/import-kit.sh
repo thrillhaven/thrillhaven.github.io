@@ -51,11 +51,16 @@ plate "$P/dusk.png"  "$IMG/band-dusk"  1600 "gblur=sigma=4"
 # Page headers
 for p in lift plaza wheel; do for w in 960 1600; do plate "$P/$p.png" "$IMG/$p-$w" $w; done; done
 
-# Cards keep their transparent rounded corners: WebP (alpha) + PNG fallback, 800 and 1600 wide
-for c in "$KIT"/cards/card-*.png; do
-  b="$(basename "$c" .png)"; b="${b%-800x400}"
-  cwebp -quiet -q 80 -alpha_q 90 "$c" -o "$IMG/$b.webp"
-  cp "$c" "$IMG/$b.png"
+# Cards keep their transparent rounded corners: WebP (alpha) at 800 and 1600 wide, plus an 800 PNG fallback.
+# Touch, frame rate and controller use the handheld redrawn in kit/source/card-deck.html (rendered at 2x into
+# DECK_CARDS); the renderer card comes from the kit's own @2x render.
+DECK_CARDS="${DECK_CARDS:-$HOME/dev/.evidence/tpw-port/site-polish-2026-12-18/deck-cards}"
+for c in touch framerate controller renderer; do
+  src="$DECK_CARDS/card-$c-1600x800.png"
+  [ -f "$src" ] || src="$KIT/cards/card-$c-1600x800@2x.png"
+  cwebp -quiet -q 82 -alpha_q 90 -m 6 "$src" -o "$IMG/card-$c-1600.webp"
+  cwebp -quiet -q 80 -alpha_q 90 -m 6 -resize 800 400 "$src" -o "$IMG/card-$c.webp"
+  sips -Z 800 "$src" --out "$IMG/card-$c.png" >/dev/null
 done
 
 # Social preview (1280x640, opaque)
