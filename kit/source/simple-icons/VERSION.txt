@@ -1,0 +1,1 @@
+simple-icons 16.41.0 (npm), downloaded 2026-12-17. No Windows icon exists in Simple Icons.
