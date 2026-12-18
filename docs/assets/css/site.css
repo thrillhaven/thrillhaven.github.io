@@ -281,6 +281,21 @@ kbd { border: 1px solid var(--hair-strong); border-bottom-width: 2px; border-rad
 .divider::after { content: ""; position: absolute; left: 50%; top: 7px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%;
   background: var(--coral); box-shadow: 0 0 0 4px rgba(255, 91, 58, .16), 0 0 10px rgba(255, 91, 58, .45); }
 
+/* Where it runs: one drawing per platform, bottoms lined up */
+.platforms-section { padding-bottom: 0; }
+.platforms { list-style: none; padding: 0; display: grid; grid-template-columns: 1.25fr .85fr .95fr; column-gap: clamp(24px, 4vw, 56px); }
+.platform { display: grid; grid-row: span 4; grid-template-rows: subgrid; align-content: start; }
+.platform-art { display: flex; align-items: flex-end; }
+.platform-art img { width: 100%; height: auto; }
+.platform h3 { margin-top: 22px; align-self: start; }
+.platform-status { margin-top: 6px; display: flex; align-items: center; gap: .6em; font: 600 .75rem/1.2 var(--font-body);
+  letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); }
+.platform-status .dot { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid currentColor; }
+.platform.is-ready .platform-status { color: var(--text-2); }
+.platform.is-ready .dot { border: 0; background: var(--coral); box-shadow: 0 0 8px var(--coral-glow); }
+.platform-note { margin-top: 8px; color: var(--text-2); font-size: var(--step--1); }
+.platforms-caption { margin-top: clamp(28px, 4vw, 40px); font: 500 .75rem/1.2 var(--font-body); letter-spacing: .02em; color: var(--text-3); }
+
 /* Features */
 .features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 3vw, 40px); }
 .feature figure { border-radius: 20px; overflow: hidden; background: var(--navy-900); box-shadow: var(--shadow); aspect-ratio: 2 / 1; }
@@ -412,7 +427,7 @@ tbody tr:hover { background: var(--row-hover); }
 
 /* Drawn handheld in the install steps */
 .deck-figure { margin-top: 18px; max-width: 520px; }
-.deck-figure svg { width: 100%; height: auto; filter: drop-shadow(0 14px 22px rgba(6, 14, 30, .22)); }
+.deck-figure img { width: 100%; height: auto; }
 .deck-figure figcaption { margin-top: 12px; font-size: var(--step--1); color: var(--text-3); max-width: 46ch; }
 
 /* FAQ */
@@ -457,6 +472,10 @@ tbody tr:hover { background: var(--row-hover); }
 @media (max-width: 899px) {
   .downloads { grid-template-columns: 1fr; max-width: 420px; }
   .features, .split, .soon-cards { grid-template-columns: 1fr; }
+  .platforms { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 0; }
+  .platform.is-ready { margin-bottom: 44px; }
+  .platform.is-ready { grid-column: 1 / -1; }
+  .platform.is-ready .platform-art img { max-width: 560px; }
   .lanes { grid-template-columns: 1fr; gap: 40px; padding-left: 34px; }
   .lanes::before { left: 8px; right: auto; top: 8px; bottom: 0; width: 2px; height: auto;
     background: linear-gradient(180deg, var(--coral) 0, rgba(255, 91, 58, .75) 46%, rgba(255, 255, 255, .55) 46%, rgba(255, 255, 255, .55) 78%, transparent 78%),
