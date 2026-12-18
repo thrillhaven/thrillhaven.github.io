@@ -39,7 +39,7 @@ Open http://localhost:8000 and press Ctrl+C to stop the server when you're done.
    - `[CONTACT-ADDRESS]`: filled (legal.html), jason@jasonbowdach.com supplied by the owner 2026-12-17.
    - `[PLAYSTATION-TRADEMARK-SENTENCE]`, `[SIMCOASTER-EDITIONS]`, `[PS2-DISC]`, `[PS2-CONTENT]`, and the European PC CD row (`[TO CONFIRM: with or without the US Mac CD]`).
 3. **The legal text is still true of the released build.** Check it again against the legal review, section 7. The disc sentence uses that section's fallback wording until SimCoaster runs on its own.
-4. **The build has been seen on a real Steam Deck**, or the site keeps saying it hasn't, as it does now.
+4. **The build has been seen on a real Steam Deck**: done (build 3, 2026-12-17); the site no longer says otherwise.
 
 ## Deploy later (after the gates)
 
