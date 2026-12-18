@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Install Thrillhaven on a Steam Deck</title>
-<meta name="description" content="Step-by-step install and first run of Thrillhaven on a Steam Deck or Linux PC: the AppImage, Steam, your discs, an optional controller layout, troubleshooting and logs.">
+<meta name="description" content="How to install Thrillhaven on a Steam Deck or Linux PC: download it, add your discs, set up touch or a controller, and start playing.">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0a1424">
 <link rel="canonical" href="https://thrillhaven.github.io/install.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Thrillhaven">
 <meta property="og:title" content="Install Thrillhaven on a Steam Deck">
-<meta property="og:description" content="The AppImage, Steam, your discs and an optional controller layout, step by step.">
+<meta property="og:description" content="Download it, add your discs and start playing, step by step.">
 <meta property="og:url" content="https://thrillhaven.github.io/install.html">
 <meta property="og:image" content="https://thrillhaven.github.io/assets/img/social-1280x640.jpg">
 <meta property="og:image:width" content="1280">
@@ -75,7 +75,7 @@
       <div class="prose">
         <section id="deck" aria-labelledby="deck-title">
           <h2 id="deck-title">Six steps</h2>
-          <p>You need your own disc and about 2.5 GB free. Thrillhaven comes as an AppImage: one file that runs without installing anything else. Thrillhaven contains no game files.</p>
+          <p>You need your own disc and about 2.5 GB of free space. Thrillhaven comes as a single file, an AppImage, so there is nothing else to install. It contains no game files.</p>
           <ol class="steps">
             <li>
               <strong>Switch to Desktop Mode</strong>
@@ -86,7 +86,7 @@
               <p>Open a browser and use the <a href="index.html#main">button on the home page</a>. Leaving the file in Downloads is fine.</p>
             </li>
             <li>
-              <strong>Let it run</strong>
+              <strong>Make it runnable</strong>
               <p>Right-click the file, choose Properties, open the Permissions tab and tick <em>Is executable</em>.</p>
               <details class="fold">
                 <summary>If the tick box isn't there</summary>
@@ -118,9 +118,9 @@
               </details>
             </li>
             <li>
-              <strong>Set the size and touch</strong>
-              <p>In the launcher's Settings, set Screen resolution to <em>1280 x 800</em> and Touch controls to <em>On</em>.</p>
-              <p class="muted small">At its default size the game runs far slower on the Deck. Auto is off on desktop, so On is the setting that turns touch controls on. For Place and Cancel buttons, set Touch confirm to Both or Buttons. Some placements show a preview first.</p>
+              <strong>Check touch</strong>
+              <p>In the launcher's Settings, set Touch controls to <em>On</em>.</p>
+              <p class="muted small">For Place and Cancel buttons when you build, set Touch confirm to Both or Buttons. The Deck already opens at its own screen size.</p>
             </li>
             <li>
               <strong>Add it to Steam and play</strong>
@@ -138,7 +138,7 @@
               <details class="fold">
                 <summary>Settings that suit the Deck</summary>
                 <div>
-                  <p>In the launcher's Settings: leave Renderer on <em>OpenGL</em>, start with Interface size <em>100%</em> (85% if it feels big on the Deck's screen), and keep Full screen <em>On</em>.</p>
+                  <p>In the launcher's Settings, start with Interface size at <em>100%</em>, or try <em>85%</em> if things feel big on the Deck's screen, and keep Full screen <em>On</em>.</p>
                 </div>
               </details>
             </li>
@@ -157,55 +157,32 @@
           </details>
 
           <details class="fold" id="controller">
-            <summary>Controller layout (untested)</summary>
+            <summary>Controller layout</summary>
             <div>
-              <p>The game expects a mouse and keyboard. Until real controller support arrives, a Steam Input layout turns the Deck's controls into those. We haven't tested it alongside touch, so try the layout on its own first. We haven't confirmed this layout on a Deck yet.</p>
+              <p>Beta 1 plays with the Deck's controls. The left stick moves a pointer that jumps to nearby buttons, the right stick pans the camera, the D-pad steps through panels and B closes the one that's open. The bumpers flip tabs or turn what you're placing.</p>
+              <p>To add the Deck's button shortcuts, install the Steam Deck layout:</p>
               <ol>
-                <li>Close Steam, then press <em>Install Steam Deck controller layout</em> in the launcher.</li>
+                <li>Close Steam, then press <em>Install Steam Deck controller layout</em> in the launcher's Settings.</li>
                 <li>In Gaming Mode, open Thrillhaven's controller settings, then Controller Layout, then the Templates tab, and apply <em>Thrillhaven</em>.</li>
-                <li>If Free camera is on, switch its Gamepad option off while you use this layout. It drives the free camera and would double up with the layout.</li>
+                <li>If Free camera is on, switch its Gamepad option off while you use this layout, so the two don't double up.</li>
               </ol>
-              <p>No button in your launcher? Get <a href="https://github.com/thrillhaven/thrillhaven/releases">thrillhaven-deck-layout-UNTESTED.vdf</a> and copy it into Steam's templates folder with this exact name, then restart Steam:</p>
-              <div class="code"><pre><code>mkdir -p ~/.steam/steam/controller_base/templates
-cp ~/Downloads/thrillhaven-deck-layout-UNTESTED.vdf ~/.steam/steam/controller_base/templates/controller_neptune_thrillhaven.vdf</code></pre></div>
-              <p>If Steam refuses the file, the table below lets you enter the same layout by hand. If it works, export the layout from Steam and <a href="#log">send it to us</a>, so the next release ships a tested file.</p>
-              <div class="table-wrap">
-                <table class="layout-table">
-                  <caption>The layout at a glance</caption>
-                  <thead><tr><th scope="col">Deck control</th><th scope="col">Does</th></tr></thead>
-                  <tbody>
-                    <tr><th scope="row">Right trackpad</th><td>Moves the pointer</td></tr>
-                    <tr><th scope="row">Right trackpad press, R2 or A</th><td>Click, place, select</td></tr>
-                    <tr><th scope="row">L2</th><td>Right click: cancel, and the second ring of islands</td></tr>
-                    <tr><th scope="row">Left trackpad</th><td>Panel shortcuts: buy, hire, park info, finances and more</td></tr>
-                    <tr><th scope="row">Left stick</th><td>Scrolls the map</td></tr>
-                    <tr><th scope="row">Right stick</th><td>Rotates and zooms the camera</td></tr>
-                    <tr><th scope="row">L1 and R1</th><td>Turn what you're placing</td></tr>
-                    <tr><th scope="row">B, X, Y</th><td>Menu, pause, map</td></tr>
-                    <tr><th scope="row">D-pad</th><td>Speed up, slow down, normal speed, back to the gates</td></tr>
-                    <tr><th scope="row">R4, R5</th><td>Hold to build several; advisor</td></tr>
-                    <tr><th scope="row">L4, L5 (hold)</th><td>Delete track or path; clear land</td></tr>
-                    <tr><th scope="row">Steam + X</th><td>Asks for Steam's on-screen keyboard. Typing in text boxes needs the keyboard to send text, which is untested</td></tr>
-                  </tbody>
-                </table>
-              </div>
             </div>
           </details>
 
           <details class="fold" id="linux">
             <summary>Linux PC</summary>
             <div>
-              <p>The same AppImage runs on a Linux PC with an x86-64 processor, OpenGL or Vulkan, and FUSE (which lets the AppImage open itself). Make it executable and run it:</p>
+              <p>The same file runs on a recent 64-bit Linux PC. Make it executable and run it:</p>
               <div class="code"><pre><code>chmod +x STP-TPW-Launcher-0.1.0-x86_64.AppImage
 ./STP-TPW-Launcher-0.1.0-x86_64.AppImage</code></pre></div>
-              <p>Then drop your discs on the launcher. The data folder is <code>~/.local/share/STP-TPW Launcher</code>.</p>
+              <p>Then drop your discs on the launcher. Your game files and saves live in <code>~/.local/share/STP-TPW Launcher</code>. If the file won't open, your system may need FUSE, a small package that lets AppImages start.</p>
             </div>
           </details>
 
           <details class="fold" id="mac-windows">
             <summary>Mac and Windows</summary>
             <div>
-              <p>Not released yet. Builds for Apple Silicon Macs and for Windows 10 and 11 are next on the <a href="index.html#roadmap">roadmap</a>. There are no dates.</p>
+              <p>Coming soon. Versions for Apple Silicon Macs and for Windows 10 and 11 are next on the <a href="index.html#roadmap">list</a>. There are no dates yet, and we'll say here when they're ready.</p>
             </div>
           </details>
 
@@ -217,16 +194,14 @@ cp ~/Downloads/thrillhaven-deck-layout-UNTESTED.vdf ~/.steam/steam/controller_ba
               <div class="code"><pre><code>cd ~/Downloads && ./STP-TPW-Launcher-0.1.0-x86_64.AppImage --appimage-extract-and-run</code></pre></div>
               <h3>Touch does nothing</h3>
               <p>Check that Touchscreen Native Support is on in the game's Steam controller settings, then set Touch controls to On in the launcher's Settings.</p>
-              <h3>Some touch buttons don't respond</h3>
-              <p>We know. Rotate, cancel and the keyboard button don't respond on the Deck yet, and we're fixing them.</p>
               <h3>Everything is too big, or too small</h3>
               <p>Change Interface size in Settings. 85% suits the Deck's screen if 100% feels crowded. Touch button size (Standard, Large or Larger) is a separate setting.</p>
               <h3>A disc card is red, and there's no Play button</h3>
-              <p>A file the game needs is missing, and the card's list says which one. Drop the disc again, or another disc that has it. Orange means ready to play, with gaps.</p>
+              <p>A file the game needs is missing, and the card lists which one. Drop the disc again, or another disc that has it. An orange card can be played, with a few gaps.</p>
               <h3>The frame rate stays at 60 when I pick 90</h3>
-              <p>Fixed caps are held to what the screen shows, and a 60 Hz screen shows 60. Max asks the game to draw as fast as it can, so results vary by device.</p>
-              <h3>Something looks wrong with Smooth motion on</h3>
-              <p>Turn it off in Settings &gt; Graphics and press Play again. The change applies the next time you press Play. Either way, please tell us what you saw.</p>
+              <p>Your screen sets the top speed, and a 60 Hz screen shows 60. Max lets the game go as fast as your device allows.</p>
+              <h3>Guests look odd with Smooth motion on</h3>
+              <p>Turn it off in Settings &gt; Graphics and press Play again. It takes effect the next time you press Play. Please tell us what you saw.</p>
             </div>
           </details>
 
@@ -236,7 +211,7 @@ cp ~/Downloads/thrillhaven-deck-layout-UNTESTED.vdf ~/.steam/steam/controller_ba
               <p>A log tells us far more than "it broke". Right after the problem:</p>
               <ol class="steps">
                 <li><strong>Export the log</strong><p>In the launcher, open About / Game Data and press <em>Export logs</em>. It saves one file to your Downloads folder.</p></li>
-                <li><strong>Note what you did</strong><p>Write down what you did just before, what you expected and what happened, plus your Touch controls, Touch confirm, Frame rate limit and Smooth motion settings. A phone photo of the screen helps.</p></li>
+                <li><strong>Note what you did</strong><p>Write down what you did just before, what you expected and what happened, plus your touch and frame rate settings. A phone photo of the screen helps.</p></li>
                 <li><strong>Open an issue</strong><p>Attach that file and your notes at <a href="https://github.com/thrillhaven/thrillhaven/issues">the issue tracker</a>. Please don't attach or link game files.</p></li>
               </ol>
             </div>
