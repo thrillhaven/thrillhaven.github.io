@@ -4,7 +4,7 @@ The mini site for Thrillhaven, a free, unofficial, bring-your-own-disc build of 
 
 It is static HTML, one CSS file and a small script, with no framework and no build step. The published site is the `docs/` folder. Fonts are self-hosted, and the site loads nothing from other websites.
 
-**Status: not published.** There is no remote and nothing has been deployed. The gates below are still closed.
+**Status: not published.** The repository is private at `thrillhaven/site` (remote `origin`). GitHub Pages is off and nothing has been deployed. The gates below are still closed.
 
 ## View it locally
 
@@ -12,7 +12,7 @@ It is static HTML, one CSS file and a small script, with no framework and no bui
 cd ~/dev/thrillhaven-site/docs && python3 -m http.server 8000
 ```
 
-Open http://localhost:8000 and press Ctrl+C to stop the server when you're done. Opening the `.html` files straight from disk also works, except `404.html`, whose links start at the site root.
+Open http://localhost:8000 and press Ctrl+C to stop the server when you're done. Opening the `.html` files straight from disk also works, except `404.html`, whose links start with `[SITE-URL]` so they work from any missing path once that placeholder is filled.
 
 ## Layout
 
@@ -30,7 +30,7 @@ Open http://localhost:8000 and press Ctrl+C to stop the server when you're done.
 
 ## Publish gates (owner decides each one)
 
-1. **The owner approves publishing.** Creating the `thrillhaven` GitHub organisation, the repository and the remote all wait for that approval.
+1. **The owner approves publishing.** The `thrillhaven` organisation and the private repository `thrillhaven/site` exist; making it public and turning on Pages wait for that approval.
 2. **Every placeholder is filled.** `sh scripts/prepublish-check.sh` must end with `PREPUBLISH: PASS`. Today it fails on purpose. The placeholders it lists are:
    - `#download-pending`: the AppImage and controller-layout download links.
    - `[VERSION]`, `[APPIMAGE-FILENAME]`: the release version, which only the owner decides, and the file name.
@@ -43,7 +43,7 @@ Open http://localhost:8000 and press Ctrl+C to stop the server when you're done.
 
 ## Deploy later (after the gates)
 
-1. Create the repository `thrillhaven/thrillhaven.github.io`. As the organisation site it is served at the root, so `404.html` works.
+1. Decide the address. As `thrillhaven/site` the site is served under `/site/`; renamed to `thrillhaven/thrillhaven.github.io` it is served at the root. Either way, `[SITE-URL]` must be the full address, because `404.html` builds every link from it.
 2. Push `main`, then go to Settings, Pages and choose *Deploy from a branch*, with `main` and `/docs`.
 3. For a custom domain, add `docs/CNAME`, set the DNS records, then replace `[SITE-URL]` and run the check with `SITE_ORIGIN` set to the new address.
 4. Open the live pages at 390 and 1280 px in light and dark, test one share preview, and click every link once.

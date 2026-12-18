@@ -59,7 +59,7 @@
       <span class="tag" data-enter style="--d:0"><i></i>Free and unofficial</span>
       <h1 id="hero-title" class="wordmark" data-enter style="--d:1"><span aria-hidden="true">Thr<span class="i">ı</span>llhaven</span><span class="sr-only">Thrillhaven</span></h1>
       <p class="tagline" data-enter style="--d:2">Bring your own disc.<br>Build your park again.</p>
-      <p class="lede" data-enter style="--d:3">Theme Park World and SimCoaster on a Steam Deck. This build adds touch controls and a frame-rate setting. A controller is on the way. So, we hope, are guests.</p>
+      <p class="lede" data-enter style="--d:3">Play Theme Park World and SimCoaster on a Steam Deck. This build adds touch controls and a frame-rate setting. Controller support is on the way. So, we hope, are guests.</p>
 
       <ul class="downloads" data-enter style="--d:4" aria-label="Downloads">
         <li>
@@ -103,24 +103,24 @@
         <article class="feature">
           <figure>
             <picture>
-              <source type="image/webp" srcset="assets/img/card-touch.webp">
+              <source type="image/webp" srcset="assets/img/card-touch.webp 800w, assets/img/card-touch-1600.webp 1600w" sizes="(max-width: 899px) calc(100vw - 40px), 600px">
               <img src="assets/img/card-touch.png" width="800" height="400" loading="lazy" decoding="async"
                    alt="Card titled Touch controls: Tap, drag, pinch. Confirm before you build. A handheld shows an illustrated park with Cancel and Place buttons along the bottom of its screen.">
             </picture>
           </figure>
           <h3>Touch controls</h3>
-          <p>Tap, drag and pinch in the park. Two fingers pan the camera. A confirm chip appears before anything is placed, so one stray tap doesn't put a rollercoaster where the toilets were. Buttons come in 100%, 115% and 125%, and a tap that just misses a button still lands on it.</p>
+          <p>Tap, drag and pinch in the park. Two fingers pan the camera. A confirm chip appears before anything is placed, so one stray tap doesn't put a rollercoaster where the toilets were. Touch buttons come in three sizes (Standard, Large and Larger), and a tap that just misses a button still counts.</p>
         </article>
         <article class="feature">
           <figure>
             <picture>
-              <source type="image/webp" srcset="assets/img/card-framerate.webp">
+              <source type="image/webp" srcset="assets/img/card-framerate.webp 800w, assets/img/card-framerate-1600.webp 1600w" sizes="(max-width: 899px) calc(100vw - 40px), 600px">
               <img src="assets/img/card-framerate.png" width="800" height="400" loading="lazy" decoding="async"
                    alt="Card titled Frame rate: 30 to 90 fps. Your Deck is doing its best. A handheld shows a 60 fps counter and the Frame rate limit list: Display, Max, 90, 60, 45, 40 and 30.">
             </picture>
           </figure>
           <h3>Frame rate</h3>
-          <p><span class="path">Settings &gt; Graphics &gt; Frame rate limit</span>: Display, Max, 90, 60, 45, 40 or 30 fps. Show frame rate puts a small counter on screen, so you can watch your Steam Deck work. It is doing its best.</p>
+          <p><span class="path">Settings &gt; Graphics &gt; Frame rate limit</span>: Display, Max, 90, 60, 45, 40 or 30 fps. Turn on Show frame rate for a small counter in the corner, and watch your Steam Deck do its best.</p>
         </article>
       </div>
 
@@ -129,17 +129,18 @@
           <h3>Also in this build</h3>
           <ul class="dots">
             <li>A hotkey strip and a hint card for the keys a touchscreen doesn't have, and an on-screen keyboard for naming your park something regrettable.</li>
-            <li>Touch off means the original input, untouched.</li>
-            <li>Smooth motion, experimental and off by default: walking guests and staff keep moving on every frame instead of pausing between steps. Settings &gt; Graphics, takes effect at the next Play.</li>
+            <li>With touch turned off, the game takes input exactly as the original did.</li>
+            <li>Smooth motion, experimental and off by default: walking guests and staff keep moving on every frame instead of pausing between steps. Turn it on in Settings &gt; Graphics; it applies the next time you press Play.</li>
             <li>Everything tpw-port already does: the launcher, disc import, Gold rides, and the PlayStation and SimCoaster content. See <a href="#credit">Built on tpw-port</a>.</li>
           </ul>
         </div>
         <div>
           <h3>Things we know are wrong</h3>
           <ul class="dots is-open">
-            <li>Some on-screen touch buttons (rotate, cancel, keyboard) do not respond yet on the Deck. We are fixing them. On a Deck at 1280x800 we measured 90 frames a second in a small park; bigger parks are not measured yet.</li>
+            <li>Some touch buttons (rotate, cancel and the keyboard) don't respond on the Deck yet. We're fixing them.</li>
+            <li>On a Steam Deck OLED (90 Hz screen) with Screen resolution set to 1280 x 800, a small park averaged 90 frames a second. That is an average, and we haven't measured bigger parks. At the default size it runs far slower, so the <a href="install.html#deck">install guide</a> has you set the size first.</li>
             <li>The Park Information list rows are about 37 pt high at 100% button size, a little under the touch minimum. Full-screen panels don't scale at all.</li>
-            <li>Smooth motion is new and experimental, and it is off by default. It only changes how walking guests and staff are drawn between steps. Nobody has watched it on a real Deck yet. Particles and rain still step.</li>
+            <li>Smooth motion only changes how walking guests and staff are drawn between steps, and nobody has watched it on a real Deck yet. Particles and rain still step.</li>
             <li>SimCoaster worlds still need Theme Park World's files to play.</li>
           </ul>
         </div>
@@ -168,10 +169,10 @@
             <tr><th scope="row">Sim Theme Park, US Windows CD 2.0</th><td>Sim Theme Park</td></tr>
             <tr><th scope="row">Theme Park World, European Windows CD</th><td>Theme Park World</td></tr>
             <tr><th scope="row">Sim Theme Park, US Windows CD 1.0</th><td>Patch it to 2.0 on Windows first, then drop the installed folder with the CD</td></tr>
-            <tr><th scope="row">PC Gold bonus CD</th><td>18 Gold rides and 17 updated ones</td></tr>
+            <tr><th scope="row">PC Gold bonus CD</th><td>35 extra rides, sideshows and features across the four worlds. They add to the park and replace nothing.</td></tr>
             <tr><th scope="row">SimCoaster (Theme Park Inc) <span class="pending">[SIMCOASTER-EDITIONS: TO CONFIRM]</span></th><td>Three SimCoaster worlds: Arabian Nights, Polar Zone and Land of Invention. They need Theme Park World's files too, for now.</td></tr>
             <tr><th scope="row">PlayStation disc, US, European or Japanese</th><td>Seven PlayStation-only rides</td></tr>
-            <tr><th scope="row">PlayStation 2 disc <span class="pending">[PS2-DISC: TO CONFIRM]</span></th><td>Planned, not in this build. <span class="pending">[PS2-CONTENT: TO CONFIRM]</span></td></tr>
+            <tr><th scope="row">PlayStation 2 disc <span class="pending">[PS2-DISC: TO CONFIRM]</span></th><td>Guest models: children, staff and entertainers drawn with the PlayStation 2's 3D models. Turn on PS2 Guest Models in Mods. <span class="pending">[PS2-CONTENT: TO CONFIRM]</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -187,7 +188,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="roadmap-title">Roadmap</h2>
-        <p class="lede">None of this is in this download. There are no dates, because we're not that brave. The order can change.</p>
+        <p class="lede">None of this is in the current build. There are no dates, because we're not that brave, and the order can change.</p>
       </div>
       <div class="lanes">
         <div class="lane lane-next">
@@ -202,8 +203,8 @@
         <div class="lane lane-later">
           <div class="lane-head"><span class="node" aria-hidden="true"></span><h3>Later</h3></div>
           <ul>
-            <li><strong>Modern renderer</strong><p>A second renderer beside the original, with better lighting, fireworks, rain, water and haze. Every effect has a switch. The original stays the default, in case you like your fireworks the way they were.</p></li>
-            <li><strong>Smooth motion for the rest</strong><p>Guests and staff are in this build as an experiment. Next is particles and rain, and anything else that still steps, without changing how the game plays.</p></li>
+            <li><strong>Modern renderer</strong><p>A second renderer beside the original, with better lighting, fireworks, rain, water and haze. Every effect will have its own switch, and the original stays the default in case you like your fireworks the way they were.</p></li>
+            <li><strong>Smooth motion for the rest</strong><p>Guests and staff already have it, as an experiment. Particles, rain and anything else that still steps come next, without changing how the game plays.</p></li>
           </ul>
         </div>
         <div class="lane lane-investigating">
@@ -215,12 +216,12 @@
       </div>
       <div class="soon-cards">
         <picture>
-          <source type="image/webp" srcset="assets/img/card-controller.webp">
+          <source type="image/webp" srcset="assets/img/card-controller.webp 800w, assets/img/card-controller-1600.webp 1600w" sizes="(max-width: 899px) calc(100vw - 40px), 600px">
           <img src="assets/img/card-controller.png" width="800" height="400" loading="lazy" decoding="async"
-               alt="Coming soon card titled Controller: Bumpers rotate. The stick gets a job. A line drawing of a game controller.">
+               alt="Coming soon card titled Controller: Bumpers rotate. The stick gets a job. A line drawing of a handheld, with arrows over its shoulder buttons and a pointer on its screen.">
         </picture>
         <picture>
-          <source type="image/webp" srcset="assets/img/card-renderer.webp">
+          <source type="image/webp" srcset="assets/img/card-renderer.webp 800w, assets/img/card-renderer-1600.webp 1600w" sizes="(max-width: 899px) calc(100vw - 40px), 600px">
           <img src="assets/img/card-renderer.png" width="800" height="400" loading="lazy" decoding="async"
                alt="Coming soon card titled Modern renderer: Better light. The original stays the default. A line drawing of a sunset.">
         </picture>

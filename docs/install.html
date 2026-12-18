@@ -52,7 +52,7 @@
     </picture>
     <div class="wrap">
       <h1>Install on a Steam Deck</h1>
-      <p class="lede">Ten steps, most of them in Desktop Mode. Nobody has run them on a real Deck yet, so if one is wrong, you'll be the first to know. Please tell us.</p>
+      <p class="lede">Six steps, all in Desktop Mode until you switch back to play. If a step doesn't match what you see, please <a href="#log">tell us</a>.</p>
     </div>
     <p class="art-caption">Illustration, not in-game footage</p>
   </header>
@@ -62,10 +62,10 @@
       <nav class="toc" aria-label="On this page">
         <p>On this page</p>
         <ol>
-          <li><a href="#deck">Steam Deck</a></li>
-          <li><a href="#import">Your discs</a></li>
+          <li><a href="#deck">Six steps</a></li>
+          <li><a href="#check">Check the download</a></li>
           <li><a href="#controller">Controller layout</a></li>
-          <li><a href="#linux">Linux</a></li>
+          <li><a href="#linux">Linux PC</a></li>
           <li><a href="#mac-windows">Mac and Windows</a></li>
           <li><a href="#trouble">Troubleshooting</a></li>
           <li><a href="#log">Send a log</a></li>
@@ -74,150 +74,195 @@
 
       <div class="prose">
         <section id="deck" aria-labelledby="deck-title">
-          <h2 id="deck-title">Steam Deck</h2>
-          <p>You need the AppImage from the <a href="index.html#main">download button</a>, your own disc, and about 2.5 GB free. Thrillhaven contains no game files.</p>
+          <h2 id="deck-title">Six steps</h2>
+          <p>You need your own disc and about 2.5 GB free. Thrillhaven comes as an AppImage: one file that runs without installing anything else. Thrillhaven contains no game files.</p>
           <ol class="steps">
             <li>
               <strong>Switch to Desktop Mode</strong>
               <p>Press the Steam button, then Power, then Switch to Desktop.</p>
             </li>
             <li>
-              <strong>Download the AppImage</strong>
-              <p>Save it into a folder called <code>Applications</code> in your home folder. Make the folder first if it isn't there.</p>
+              <strong>Download Thrillhaven</strong>
+              <p>Open a browser and use the <a href="index.html#main">download button</a>. Leaving the file in Downloads is fine.</p>
             </li>
             <li>
-              <strong>Check the download (optional)</strong>
-              <p>Open Konsole and compare the result with the line for this file in <code>SHA256SUMS.txt</code>, which sits beside the download.</p>
-              <div class="code"><pre><code>cd ~/Applications && sha256sum [APPIMAGE-FILENAME]</code></pre></div>
+              <strong>Let it run</strong>
+              <p>Right-click the file, choose Properties, open the Permissions tab and tick <em>Is executable</em>.</p>
+              <details class="fold">
+                <summary>If the tick box isn't there</summary>
+                <div>
+                  <p>Open Konsole, the terminal app, and paste this line:</p>
+                  <div class="code"><pre><code>chmod +x ~/Downloads/[APPIMAGE-FILENAME]</code></pre></div>
+                </div>
+              </details>
             </li>
             <li>
-              <strong>Make it executable</strong>
-              <p>Right-click the file, open Properties, then Permissions, and tick <em>Is executable</em>. Or in Konsole:</p>
-              <div class="code"><pre><code>chmod +x ~/Applications/[APPIMAGE-FILENAME]</code></pre></div>
+              <strong>Open it and add your discs</strong>
+              <p>Double-click the file, then drag your disc onto the launcher's first screen.</p>
+              <figure class="deck-figure">
+                <svg viewBox="-8 -12 676 292" role="img" aria-labelledby="deck-fig-title">
+                  <title id="deck-fig-title">Drawing of a handheld showing the launcher's first screen: one disc card ready to play and one space waiting for a disc.</title>
+                  <path d="M78 0 H582 C626 0 652 24 656 66 L660 176 C662 232 632 268 588 268 C552 268 532 250 516 234 H144 C128 250 108 268 72 268 C28 268 -2 232 0 176 L4 66 C8 24 34 0 78 0 Z" fill="#1d2129" stroke="#3a404b" stroke-width="1.5"/>
+                  <path d="M39 62 h14 v15 h15 v14 h-15 v15 h-14 v-15 h-15 v-14 h15 z" fill="#0f1216"/>
+                  <circle cx="118" cy="58" r="22" fill="#0f1216"/><circle cx="118" cy="58" r="15" fill="#2a2f38"/>
+                  <rect x="74" y="128" width="66" height="66" rx="12" fill="#262b33"/>
+                  <g fill="#0f1216"><circle cx="614" cy="67" r="8"/><circle cx="614" cy="101" r="8"/><circle cx="597" cy="84" r="8"/><circle cx="631" cy="84" r="8"/></g>
+                  <circle cx="542" cy="58" r="22" fill="#0f1216"/><circle cx="542" cy="58" r="15" fill="#2a2f38"/>
+                  <rect x="520" y="128" width="66" height="66" rx="12" fill="#262b33"/>
+                  <rect x="162" y="10" width="336" height="216" rx="12" fill="#05080c"/>
+                  <rect x="170" y="18" width="320" height="200" rx="3" fill="#4fa6dc"/>
+                  <rect x="170" y="18" width="320" height="34" fill="#3d8fc6"/>
+                  <rect x="182" y="29" width="78" height="12" rx="6" fill="#ffffff" opacity=".9"/>
+                  <rect x="404" y="27" width="74" height="16" rx="8" fill="#ffffff" opacity=".85"/>
+                  <rect x="182" y="62" width="142" height="144" rx="9" fill="#fff8e8"/>
+                  <path d="M182 71 a9 9 0 0 1 9 -9 h124 a9 9 0 0 1 9 9 v15 h-142 z" fill="#7cc843"/>
+                  <circle cx="199" cy="104" r="8" fill="#56a52b"/><path d="M195 104 l3 3 l5 -6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                  <rect x="213" y="99" width="90" height="5" rx="2.5" fill="#3b3f46" opacity=".75"/><rect x="213" y="109" width="66" height="4" rx="2" fill="#3b3f46" opacity=".4"/>
+                  <rect x="194" y="178" width="118" height="18" rx="9" fill="#7cc843"/>
+                  <rect x="336" y="62" width="142" height="144" rx="9" fill="#ffffff" fill-opacity=".14" stroke="#ffffff" stroke-width="2" stroke-dasharray="7 6"/>
+                  <path d="M407 112 v26 M396 128 l11 11 l11 -11" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                  <rect x="377" y="152" width="60" height="5" rx="2.5" fill="#ffffff" opacity=".75"/>
+                </svg>
+                <figcaption>Each disc you add gets a card. Green means ready to play, orange means it plays with a few gaps, and red means a file it needs is missing. A red card lists which file.</figcaption>
+              </figure>
+              <details class="fold" id="import">
+                <summary>The Deck has no disc drive</summary>
+                <div>
+                  <p>There are two ways round that.</p>
+                  <ul>
+                    <li><strong>A USB disc drive.</strong> Plug it into the Deck in Desktop Mode, put the disc in, and drag the disc from the file manager onto the launcher window.</li>
+                    <li><strong>Import on another computer, then copy.</strong> Import your discs with the launcher on a Linux PC, then copy the <code>assets</code>, <code>saves</code> and <code>packs</code> folders from its data folder into <code>~/.local/share/STP-TPW Launcher</code> on the Deck. Don't copy <code>launcher.ini</code>: it holds the other computer's paths, and the Deck writes its own.</li>
+                  </ul>
+                  <p>You can add more discs later. Each one fills in what it can, and the <a href="index.html#need">disc table</a> lists what each disc gives you.</p>
+                  <p>For the SimCoaster worlds, open Mods in the launcher and turn on <em>SimCoaster/TPI - New Worlds, Rides and Sprites</em> before you press Play. They need Theme Park World's files too, for now.</p>
+                  <p class="muted small">Disc to confirm before release: the European PC CD (2000 or later pressing) <span class="pending">[TO CONFIRM: with or without the US Mac CD]</span>.</p>
+                </div>
+              </details>
             </li>
             <li>
-              <strong>Run it once</strong>
-              <p>Double-click it. The launcher opens on its import screen, because there's no game yet. This also creates its data folder at <code>~/.local/share/STP-TPW Launcher</code>.</p>
+              <strong>Set the size and touch</strong>
+              <p>In the launcher's Settings, set Screen resolution to <em>1280 x 800</em> and Touch controls to <em>On</em>.</p>
+              <p class="muted small">At its default size the game runs far slower on the Deck, and with Touch controls on Auto, touch works only as a plain mouse click.</p>
             </li>
             <li>
-              <strong>Bring in your discs</strong>
-              <p>See <a href="#import">Your discs</a> below. When a disc has been imported, its card in the launcher turns green or orange.</p>
-            </li>
-            <li>
-              <strong>Pick the settings</strong>
-              <p>In Settings: Renderer (Linux) <em>Vulkan</em>, Interface size <em>100%</em> to start (85% if it feels big on the 1280 by 800 screen), Full screen <em>On</em>, Touch controls <em>Auto</em>. Set Touch controls to On only if touch does nothing in Auto.</p>
-            </li>
-            <li>
-              <strong>Add it to Steam</strong>
-              <p>Still in Desktop Mode, open Steam, then Games, then <em>Add a Non-Steam Game to My Library</em>. Browse to the AppImage and add it.</p>
-            </li>
-            <li>
-              <strong>Turn on touch for it in Steam</strong>
-              <p>In your library, open its Properties, then Controller, and turn on <em>Touchscreen Native Support</em>. Leave the rest as it is.</p>
-            </li>
-            <li>
-              <strong>Play</strong>
-              <p>Return to Gaming Mode, find it under Non-Steam in your library, launch it and press Play in the launcher.</p>
+              <strong>Add it to Steam and play</strong>
+              <p>With Steam open, press <em>Add to Steam</em> in the launcher, then go back to Gaming Mode and start Thrillhaven from your library.</p>
+              <details class="fold">
+                <summary>Add it to Steam by hand</summary>
+                <div>
+                  <ol>
+                    <li>Still in Desktop Mode, open Steam, then Games, then <em>Add a Non-Steam Game to My Library</em>. Browse to the file and add it.</li>
+                    <li>In your library, open its Properties, then Controller, and turn on <em>Touchscreen Native Support</em>. Leave the rest as it is.</li>
+                    <li>Go back to Gaming Mode. Thrillhaven is under Non-Steam in your library.</li>
+                  </ol>
+                </div>
+              </details>
+              <details class="fold">
+                <summary>Settings that suit the Deck</summary>
+                <div>
+                  <p>In the launcher's Settings: leave Renderer on <em>OpenGL</em>, start with Interface size <em>100%</em> (85% if it feels big on the Deck's screen), and keep Full screen <em>On</em>.</p>
+                </div>
+              </details>
             </li>
           </ol>
         </section>
 
-        <section id="import" aria-labelledby="import-title">
-          <h2 id="import-title">Your discs</h2>
-          <p>The launcher imports from your own original disc. Drop a disc on the launcher and it unpacks what it needs. Each drop fills what it can, so you can add more discs later. The <a href="index.html#need">disc table</a> lists what each disc gives you.</p>
-          <p>The Steam Deck has no disc drive. There are two ways round that. Neither has been tried on a Deck yet.</p>
-          <ul>
-            <li><strong>A USB disc drive.</strong> Plug it into the Deck in Desktop Mode, put the disc in, and drag the disc from the file manager onto the launcher window.</li>
-            <li><strong>Import on another computer, then copy.</strong> Import your discs with the launcher on a Linux PC, then copy the <code>assets</code>, <code>saves</code> and <code>packs</code> folders from its data folder into <code>~/.local/share/STP-TPW Launcher</code> on the Deck. Don't copy <code>launcher.ini</code>: it holds the other computer's paths, and the Deck writes its own.</li>
-          </ul>
-          <p>For the SimCoaster worlds, open Mods in the launcher and turn on <em>SimCoaster/TPI - New Worlds, Rides and Sprites</em> before you press Play. They need Theme Park World's files too, for now.</p>
-          <p class="muted small">Disc to confirm before release: the European PC CD (2000 or later pressing) <span class="pending">[TO CONFIRM: with or without the US Mac CD]</span>.</p>
-        </section>
+        <section class="more" aria-labelledby="more-title">
+          <h2 id="more-title">Optional extras and help</h2>
 
-        <section id="controller" aria-labelledby="controller-title">
-          <h2 id="controller-title">Controller layout (optional, untested)</h2>
-          <p>The game expects a mouse and keyboard. Until real controller support arrives, a Steam Input layout turns the Deck's controls into those. Touch keeps working at the same time. We haven't tried this file on a Deck. If Steam refuses it, the table below lets you enter the same layout by hand in about three minutes.</p>
-          <ol class="steps">
-            <li>
-              <strong>Download the layout</strong>
-              <p><a href="#download-pending">thrillhaven-deck-layout-UNTESTED.vdf</a></p>
-            </li>
-            <li>
-              <strong>Put it in Steam's templates folder</strong>
-              <p>In Desktop Mode, copy it here, with this exact name:</p>
+          <details class="fold" id="check">
+            <summary>Check the download</summary>
+            <div>
+              <p>This proves the file arrived intact. Open Konsole, run this line and compare the result with the line for this file in <code>SHA256SUMS.txt</code>, which sits beside the download.</p>
+              <div class="code"><pre><code>cd ~/Downloads && sha256sum [APPIMAGE-FILENAME]</code></pre></div>
+            </div>
+          </details>
+
+          <details class="fold" id="controller">
+            <summary>Controller layout (untested)</summary>
+            <div>
+              <p>The game expects a mouse and keyboard. Until real controller support arrives, a Steam Input layout turns the Deck's controls into those. Touch keeps working at the same time. Nobody has tried this layout on a Deck yet.</p>
+              <ol>
+                <li>Close Steam, then press <em>Install Steam Deck controller layout</em> in the launcher.</li>
+                <li>In Gaming Mode, open Thrillhaven's controller settings, then Controller Layout, then the Templates tab, and apply <em>Thrillhaven</em>.</li>
+                <li>Keep the launcher's Gamepad option off. It drives the free camera and would double up with the layout.</li>
+              </ol>
+              <p>No button in your launcher? Download <a href="#download-pending">thrillhaven-deck-layout-UNTESTED.vdf</a> and copy it into Steam's templates folder with this exact name, then restart Steam:</p>
               <div class="code"><pre><code>mkdir -p ~/.steam/steam/controller_base/templates
 cp ~/Downloads/thrillhaven-deck-layout-UNTESTED.vdf ~/.steam/steam/controller_base/templates/controller_neptune_thrillhaven.vdf</code></pre></div>
-            </li>
-            <li>
-              <strong>Restart Steam and apply it</strong>
-              <p>In Gaming Mode, open Thrillhaven's controller settings, then Controller Layout, then the Templates tab. Pick <em>Thrillhaven</em> and apply it.</p>
-            </li>
-            <li>
-              <strong>Keep the launcher's Gamepad option off</strong>
-              <p>It drives the free camera and would double up with the layout.</p>
-            </li>
-          </ol>
-          <p>If it works, export the layout from Steam and <a href="#log">send it to us</a>, so the next release ships a tested file.</p>
-          <div class="table-wrap">
-            <table class="layout-table">
-              <caption>The layout at a glance</caption>
-              <thead><tr><th scope="col">Deck control</th><th scope="col">Does</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Right trackpad</th><td>Moves the pointer</td></tr>
-                <tr><th scope="row">Right trackpad press, R2 or A</th><td>Click, place, select</td></tr>
-                <tr><th scope="row">L2</th><td>Right click: cancel, and the second ring of islands</td></tr>
-                <tr><th scope="row">Left trackpad</th><td>Panel shortcuts: buy, hire, park info, finances and more</td></tr>
-                <tr><th scope="row">Left stick</th><td>Scrolls the map</td></tr>
-                <tr><th scope="row">Right stick</th><td>Rotates and zooms the camera</td></tr>
-                <tr><th scope="row">L1 and R1</th><td>Turn what you're placing</td></tr>
-                <tr><th scope="row">B, X, Y</th><td>Menu, pause, map</td></tr>
-                <tr><th scope="row">D-pad</th><td>Speed up, slow down, normal speed, back to the gates</td></tr>
-                <tr><th scope="row">R4, R5</th><td>Hold to build several; advisor</td></tr>
-                <tr><th scope="row">L4, L5 (hold)</th><td>Delete track or path; clear land</td></tr>
-                <tr><th scope="row">Steam + X</th><td>Steam's on-screen keyboard, for naming your park</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
+              <p>If Steam refuses the file, the table below lets you enter the same layout by hand in about three minutes. If it works, export the layout from Steam and <a href="#log">send it to us</a>, so the next release ships a tested file.</p>
+              <div class="table-wrap">
+                <table class="layout-table">
+                  <caption>The layout at a glance</caption>
+                  <thead><tr><th scope="col">Deck control</th><th scope="col">Does</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Right trackpad</th><td>Moves the pointer</td></tr>
+                    <tr><th scope="row">Right trackpad press, R2 or A</th><td>Click, place, select</td></tr>
+                    <tr><th scope="row">L2</th><td>Right click: cancel, and the second ring of islands</td></tr>
+                    <tr><th scope="row">Left trackpad</th><td>Panel shortcuts: buy, hire, park info, finances and more</td></tr>
+                    <tr><th scope="row">Left stick</th><td>Scrolls the map</td></tr>
+                    <tr><th scope="row">Right stick</th><td>Rotates and zooms the camera</td></tr>
+                    <tr><th scope="row">L1 and R1</th><td>Turn what you're placing</td></tr>
+                    <tr><th scope="row">B, X, Y</th><td>Menu, pause, map</td></tr>
+                    <tr><th scope="row">D-pad</th><td>Speed up, slow down, normal speed, back to the gates</td></tr>
+                    <tr><th scope="row">R4, R5</th><td>Hold to build several; advisor</td></tr>
+                    <tr><th scope="row">L4, L5 (hold)</th><td>Delete track or path; clear land</td></tr>
+                    <tr><th scope="row">Steam + X</th><td>Steam's on-screen keyboard, for naming your park</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
 
-        <section id="linux" aria-labelledby="linux-title">
-          <h2 id="linux-title">Linux</h2>
-          <p>The same AppImage runs on a Linux PC: x86-64, with OpenGL or Vulkan, and FUSE for the AppImage to mount itself. Make it executable and run it:</p>
-          <div class="code"><pre><code>chmod +x [APPIMAGE-FILENAME]
+          <details class="fold" id="linux">
+            <summary>Linux PC</summary>
+            <div>
+              <p>The same AppImage runs on a Linux PC with an x86-64 processor, OpenGL or Vulkan, and FUSE (which lets the AppImage open itself). Make it executable and run it:</p>
+              <div class="code"><pre><code>chmod +x [APPIMAGE-FILENAME]
 ./[APPIMAGE-FILENAME]</code></pre></div>
-          <p>Then drop your discs on the launcher. The data folder is <code>~/.local/share/STP-TPW Launcher</code>.</p>
-        </section>
+              <p>Then drop your discs on the launcher. The data folder is <code>~/.local/share/STP-TPW Launcher</code>.</p>
+            </div>
+          </details>
 
-        <section id="mac-windows" aria-labelledby="mw-title">
-          <h2 id="mw-title">Mac and Windows</h2>
-          <p>Coming soon. Builds for Apple Silicon Macs and for Windows 10 and 11 are next on the <a href="index.html#roadmap">roadmap</a>. There are no dates.</p>
-        </section>
+          <details class="fold" id="mac-windows">
+            <summary>Mac and Windows</summary>
+            <div>
+              <p>Not released yet. Builds for Apple Silicon Macs and for Windows 10 and 11 are next on the <a href="index.html#roadmap">roadmap</a>. There are no dates.</p>
+            </div>
+          </details>
 
-        <section id="trouble" aria-labelledby="trouble-title">
-          <h2 id="trouble-title">Troubleshooting</h2>
-          <h3>Double-clicking does nothing</h3>
-          <p>Run it from Konsole like this, and <a href="#log">send us</a> what it prints:</p>
-          <div class="code"><pre><code>cd ~/Applications && ./[APPIMAGE-FILENAME] --appimage-extract-and-run</code></pre></div>
-          <h3>Touch does nothing</h3>
-          <p>Check that Touchscreen Native Support is on in the game's Steam controller settings, then set Touch controls to On in the launcher's Settings.</p>
-          <h3>Everything is too big, or too small</h3>
-          <p>Change Interface size in Settings. 85% suits the Deck's screen if 100% feels crowded. Touch button size (100%, 115% or 125%) is separate.</p>
-          <h3>A disc card is red, and there's no Play button</h3>
-          <p>An essential file is missing. The card's list says which one. Drop the disc again, or another disc that has it. Orange means ready to play, with gaps.</p>
-          <h3>The frame rate stays at 60 when I pick 90</h3>
-          <p>The limit can't go past what the screen shows. A 60 Hz screen holds it at 60.</p>
-          <h3>Something looks wrong with Smooth motion on</h3>
-          <p>Turn it off in Settings &gt; Graphics. It takes effect at the next Play. If it still looks wrong with it off, that isn't this setting, so tell us. Build 2 is the fallback.</p>
-        </section>
+          <details class="fold" id="trouble">
+            <summary>Troubleshooting</summary>
+            <div>
+              <h3>Double-clicking does nothing</h3>
+              <p>Run it from Konsole like this, and <a href="#log">send us</a> what it prints:</p>
+              <div class="code"><pre><code>cd ~/Downloads && ./[APPIMAGE-FILENAME] --appimage-extract-and-run</code></pre></div>
+              <h3>Touch does nothing</h3>
+              <p>Check that Touchscreen Native Support is on in the game's Steam controller settings, then set Touch controls to On in the launcher's Settings.</p>
+              <h3>Some touch buttons don't respond</h3>
+              <p>We know. Rotate, cancel and the keyboard button don't respond on the Deck yet, and we're fixing them.</p>
+              <h3>Everything is too big, or too small</h3>
+              <p>Change Interface size in Settings. 85% suits the Deck's screen if 100% feels crowded. Touch button size (Standard, Large or Larger) is a separate setting.</p>
+              <h3>A disc card is red, and there's no Play button</h3>
+              <p>A file the game needs is missing, and the card's list says which one. Drop the disc again, or another disc that has it. Orange means ready to play, with gaps.</p>
+              <h3>The frame rate stays at 60 when I pick 90</h3>
+              <p>The limit can't go past what the screen shows. A 60 Hz screen holds it at 60.</p>
+              <h3>Something looks wrong with Smooth motion on</h3>
+              <p>Turn it off in Settings &gt; Graphics. The change applies the next time you press Play. If it still looks wrong with Smooth motion off, the setting isn't the cause, so please tell us.</p>
+            </div>
+          </details>
 
-        <section id="log" aria-labelledby="log-title">
-          <h2 id="log-title">Send a log</h2>
-          <p>A log tells us far more than "it broke". Right after the problem:</p>
-          <ol class="steps">
-            <li><strong>Export the log</strong><p>In the launcher, Settings or About has <em>Show logs</em> and <em>Export logs</em>. The file is <code>~/.local/share/STP-TPW Launcher/logs/launcher.log</code>.</p></li>
-            <li><strong>Note what you did</strong><p>What you did just before, what you expected, what happened, and your Touch controls, Touch confirm and Frame rate limit settings. A phone photo of the screen helps.</p></li>
-            <li><strong>Open an issue</strong><p>Attach the log and notes at <a href="[ISSUES-URL]">the issue tracker</a>. Please don't attach or link game files.</p></li>
-          </ol>
+          <details class="fold" id="log">
+            <summary>Send a log</summary>
+            <div>
+              <p>A log tells us far more than "it broke". Right after the problem:</p>
+              <ol class="steps">
+                <li><strong>Export the log</strong><p>In the launcher, open About and press <em>Export logs</em>. It saves one file to your Downloads folder.</p></li>
+                <li><strong>Note what you did</strong><p>Write down what you did just before, what you expected and what happened, plus your Touch controls, Touch confirm, Frame rate limit and Smooth motion settings. A phone photo of the screen helps.</p></li>
+                <li><strong>Open an issue</strong><p>Attach that file and your notes at <a href="[ISSUES-URL]">the issue tracker</a>. Please don't attach or link game files.</p></li>
+              </ol>
+            </div>
+          </details>
         </section>
       </div>
     </div>
